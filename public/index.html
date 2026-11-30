@@ -3,166 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Item ID Finder</title>
+<title>Instalimb · Item Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F4F6F8; --panel: #FFFFFF; --ink: #141A26; --sub: #5B6472; --line: #E1E5EA;
-    --navy: #1F3A5F; --navyDeep: #12253F; --amber: #B45309; --green: #166534;
-    --greenBg: #EAF4EC; --amberBg: #FDF3E7; --navyBg: #EAF0F7;
+  :root{
+    --bg:#EFF3F2; --panel:#FFFFFF; --ink:#13232A; --sub:#5C6B72; --line:#E2E8E7;
+    --teal:#0C6E6A; --tealDeep:#0A4A47; --tealBg:#E4F0EF;
+    --green:#15724B; --greenBg:#E6F2EB; --amber:#945509; 
+    --amberBg:#FBF0DF; --navy:#23426B; --navyBg:#E9EFF7;
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background: var(--bg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
-  .headerRow { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
-  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--sub); font-weight:600; }
-  h1 { font-size:26px; font-weight:700; margin:2px 0 0; color:var(--navyDeep); letter-spacing:-0.01em; }
-  .sub { color: var(--sub); font-size:14px; margin:0 0 20px; max-width:560px; }
-  .pill { font-size:12px; display:inline-flex; align-items:center; gap:6px; color:var(--navy); background:var(--navyBg); padding:5px 10px; border-radius:20px; font-weight:600; white-space:nowrap; }
-  .searchWrap { position:relative; margin-bottom:18px; }
-  .searchWrap svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); }
-  #searchInput { width:100%; box-sizing:border-box; padding:13px 14px 13px 42px; font-size:15px; border:1px solid var(--line); border-radius:9px; background:var(--panel); outline:none; color:var(--ink); }
-  .resultRow { background:var(--panel); border:1px solid var(--line); border-radius:9px; padding:12px 14px; display:flex; gap:14px; align-items:flex-start; margin-bottom:8px; }
-  .idBtn { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; letter-spacing:.02em; background:var(--navyBg); color:var(--navyDeep); border:1px solid var(--line); border-radius:6px; padding:6px 9px; cursor:pointer; display:flex; align-items:center; gap:6px; white-space:nowrap; flex-shrink:0; }
-  .resultBody { flex:1; min-width:0; }
-  .resultName { font-weight:600; font-size:14px; }
-  .resultDesc { font-size:13px; color:var(--sub); margin-top:1px; }
-  .chips { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
-  .chip { font-size:11px; background:#F1F2F4; color:var(--sub); padding:2px 8px; border-radius:20px; }
-  .tag { font-size:11px; font-weight:600; padding:4px 8px; border-radius:20px; white-space:nowrap; }
-  .empty { text-align:center; padding:36px 16px; color:var(--sub); background:var(--panel); border:1px dashed var(--line); border-radius:10px; }
-  .empty b { color:var(--ink); }
-  .footNote { text-align:center; margin-top:30px; }
-  .footNote a { color: var(--sub); font-size:12px; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background:
+      radial-gradient(1200px 400px at 50% -160px, rgba(12,110,106,.10), transparent 70%),
+      var(--bg);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .topbar{max-width:940px; margin:0 auto; padding:18px 22px 0; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .brand{display:flex; align-items:center; gap:9px; font-family:"Space Grotesk",sans-serif; font-weight:700; letter-spacing:-.01em; color:var(--tealDeep);}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px var(--tealBg);}
+  .brand small{font-weight:500; color:var(--sub); font-family:"Inter"; margin-left:2px;}
+  .countrySel{display:inline-flex; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:3px;}
+  .countrySel button{border:none; background:transparent; font:inherit; font-size:13px; font-weight:600; color:var(--sub); padding:6px 14px; border-radius:999px; cursor:pointer;}
+  .countrySel button.active{background:var(--tealDeep); color:#fff;}
+
+  .hero{max-width:720px; margin:0 auto; padding:40px 22px 8px; text-align:center;}
+  h1{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:40px; line-height:1.05; letter-spacing:-.02em; margin:0 0 10px; color:var(--ink);}
+  .hero p{color:var(--sub); font-size:15px; margin:0 auto 26px; max-width:460px;}
+
+  .searchWrap{position:relative; max-width:640px; margin:0 auto;}
+  .searchWrap svg{position:absolute; left:20px; top:50%; transform:translateY(-50%); color:var(--teal);}
+  #searchInput{
+    width:100%; padding:19px 20px 19px 52px; font-size:17px; font-family:"Inter";
+    border:1.5px solid var(--line); border-radius:16px; background:var(--panel); color:var(--ink);
+    outline:none; box-shadow:0 10px 30px -18px rgba(10,74,71,.45); transition:border-color .15s, box-shadow .15s;
+  }
+  #searchInput::placeholder{color:#9AA6AB;}
+  #searchInput:focus{border-color:var(--teal); box-shadow:0 12px 34px -16px rgba(10,74,71,.55);}
+
+  .statline{max-width:640px; margin:14px auto 0; display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--sub);}
+  .statline b{color:var(--ink); font-weight:700; font-family:"Space Grotesk";}
+  .statline .sep{width:4px; height:4px; border-radius:50%; background:#C2CBCB;}
+
+  .examples{max-width:640px; margin:16px auto 0; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;}
+  .examples span{font-size:12px; color:var(--sub); align-self:center;}
+  .ex{font-size:12.5px; font-weight:500; color:var(--tealDeep); background:var(--tealBg); border:none; padding:6px 12px; border-radius:999px; cursor:pointer;}
+  .ex:hover{background:#D5E8E6;}
+
+  .wrap{max-width:720px; margin:0 auto; padding:26px 22px 70px;}
+  .resultRow{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 15px; display:flex; gap:14px; align-items:flex-start; margin-bottom:9px; transition:border-color .12s;}
+  .resultRow:hover{border-color:#CBD6D4;}
+  .idStack{display:flex; flex-direction:column; gap:5px; flex-shrink:0;}
+  .idBtn{font-family:"Space Grotesk",ui-monospace,monospace; font-size:13px; background:var(--tealBg); color:var(--tealDeep); border:1px solid #D2E5E3; border-radius:8px; padding:7px 10px; cursor:pointer; display:flex; align-items:center; gap:6px; white-space:nowrap;}
+  .idBtn.alt{font-family:"Inter"; font-size:11px; font-weight:500; background:#F4F6F6; color:var(--sub); border-color:var(--line); white-space:normal; word-break:break-word; max-width:168px; text-align:left;}
+  .resultBody{flex:1; min-width:0;}
+  .resultName{font-weight:600; font-size:14.5px; line-height:1.25;}
+  .resultDesc{font-size:13px; color:var(--sub); margin-top:2px;}
+  .chips{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center;}
+  .chip{font-size:11px; background:#F1F4F4; color:var(--sub); padding:3px 9px; border-radius:999px;}
+  .badge{font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;}
+  .badge.zohoYes{background:var(--greenBg); color:var(--green);}
+  .badge.zohoNo{background:var(--amberBg); color:var(--amber);}
+  .badge.oneYes{background:var(--navyBg); color:var(--navy);}
+  .badge.oneNo{background:#F1F4F4; color:var(--sub); font-weight:600;}
+  .tag{font-size:11px; font-weight:600; padding:4px 9px; border-radius:999px; white-space:nowrap; flex-shrink:0;}
+
+  .empty{text-align:center; padding:38px 18px; color:var(--sub); background:var(--panel); border:1px dashed var(--line); border-radius:14px;}
+  .empty b{color:var(--ink);}
+  .hint{text-align:center; color:var(--sub); font-size:13px; padding:26px 0;}
+  .footNote{text-align:center; margin-top:34px;}
+  .footNote a{color:var(--sub); font-size:12px; text-decoration:none;}
+  .footNote a:hover{color:var(--teal);}
+  @media (max-width:560px){ h1{font-size:30px;} #searchInput{font-size:16px;} }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="headerRow">
-    <div>
-      <div class="eyebrow">Master Data</div>
-      <h1>Item ID Finder</h1>
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>Instalimb <small>Item Finder</small></div>
+    <div class="countrySel" id="countrySel">
+      <button data-c="India" class="active">India</button>
+      <button data-c="Philippines">Philippines</button>
+      <button data-c="all">All</button>
     </div>
-    <span class="pill" id="statusPill">loading…</span>
-  </div>
-  <p class="sub">Search by item name, description, spec, or partial ID before requesting a new item code.</p>
-
-  <div class="toolbar" style="margin-bottom:14px;">
-    <label class="hint" style="display:flex; align-items:center; gap:8px;">
-      Country:
-      <select id="countrySelect" style="padding:7px 10px; border-radius:7px; border:1px solid var(--line); font-size:13px;">
-        <option value="all">All</option>
-        <option value="Philippines">Philippines</option>
-        <option value="India">India</option>
-      </select>
-    </label>
   </div>
 
-  <div class="searchWrap">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <input id="searchInput" placeholder="e.g. stainless pipe 25mm, or partial item ID…">
+  <div class="hero">
+    <h1>Find an item code</h1>
+    <p>Search the master list by name, spec, or ID before requesting a new item code.</p>
+    <div class="searchWrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" placeholder="e.g. iceross cushion liner 32, or an item ID…" autocomplete="off" autofocus>
+    </div>
+    <div class="statline" id="statline"><span>loading…</span></div>
+    <div class="examples" id="examples"></div>
   </div>
 
-  <div id="resultsArea"></div>
-
-  <div class="footNote"><a href="/admin.html">Data owner? Update the list here →</a></div>
-</div>
+  <div class="wrap">
+    <div id="resultsArea"></div>
+    <div class="footNote"><a href="/admin.html">Data owner? Update the list →</a></div>
+  </div>
 
 <script>
-function esc(s){ const d=document.createElement('div'); d.textContent = String(s??''); return d.innerHTML; }
+function esc(s){ const d=document.createElement('div'); d.textContent=String(s??''); return d.innerHTML; }
+let itemCount=0, country='India';
+
+const EXAMPLES=['iceross liner','carbon foot','knee joint','stump socks','drybox panel','myo hand'];
 
 function tagColors(tag){
-  if (tag==='Exact ID match' || tag==='ID contains query') return {bg:'var(--greenBg)', fg:'var(--green)'};
-  if (tag==='Strong match') return {bg:'var(--navyBg)', fg:'var(--navy)'};
-  if (tag==='Possible match (typo?)') return {bg:'var(--amberBg)', fg:'var(--amber)'};
-  return {bg:'#F1F2F4', fg:'var(--sub)'};
+  if(tag==='Exact ID match'||tag==='ID contains query') return {bg:'var(--greenBg)',fg:'var(--green)'};
+  if(tag==='Strong match') return {bg:'var(--tealBg)',fg:'var(--tealDeep)'};
+  if(tag==='Possible match (typo?)') return {bg:'var(--amberBg)',fg:'var(--amber)'};
+  return {bg:'#F1F4F4',fg:'var(--sub)'};
 }
+function copyId(id,btn){ navigator.clipboard.writeText(id).then(()=>{const o=btn.innerHTML; btn.innerHTML='✓ '+esc(id); setTimeout(()=>btn.innerHTML=o,1100);}).catch(()=>{}); }
+function copyZoho(id,name,btn){ navigator.clipboard.writeText(id+'_'+name).then(()=>{const o=btn.innerHTML; btn.innerHTML='✓ copied'; setTimeout(()=>btn.innerHTML=o,1100);}).catch(()=>{}); }
 
-function copyId(id, btn){
-  navigator.clipboard.writeText(id).then(() => {
-    const old = btn.innerHTML;
-    btn.innerHTML = '✓ ' + esc(id);
-    setTimeout(() => { btn.innerHTML = old; }, 1200);
-  }).catch(()=>{});
-}
-
-function copyZohoFormat(id, name, btn){
-  const combined = id + '_' + name;
-  navigator.clipboard.writeText(combined).then(() => {
-    const old = btn.innerHTML;
-    btn.innerHTML = '✓ copied';
-    setTimeout(() => { btn.innerHTML = old; }, 1200);
-  }).catch(()=>{});
-}
-
-let itemCount = 0;
-
-function currentCountry(){
-  const v = document.getElementById('countrySelect').value;
-  return v === 'all' ? '' : v;
-}
+function curCountry(){ return country==='all' ? '' : country; }
 
 async function refreshStatus(){
-  try {
-    const country = currentCountry();
-    const res = await fetch('/api/status' + (country ? '?country=' + encodeURIComponent(country) : ''));
-    const data = await res.json();
-    itemCount = data.count;
-    if (data.scope === 'all' && data.byCountry) {
-      const parts = data.byCountry.map(c => `${c.country}: ${c.count.toLocaleString()}`).join(' · ');
-      document.getElementById('statusPill').textContent = `${data.count.toLocaleString()} items total (${parts})`;
-    } else {
-      const dateStr = data.updatedAt ? new Date(data.updatedAt).toLocaleDateString(undefined,{month:'short', day:'numeric', year:'numeric'}) : '—';
-      document.getElementById('statusPill').textContent = `${data.count.toLocaleString()} items · updated ${dateStr}`;
+  const sl=document.getElementById('statline');
+  try{
+    const c=curCountry();
+    const res=await fetch('/api/status'+(c?'?country='+encodeURIComponent(c):''));
+    const d=await res.json();
+    itemCount=d.count;
+    if(d.scope==='all' && d.byCountry){
+      sl.innerHTML=`<b>${d.count.toLocaleString()}</b> items`+d.byCountry.map(x=>`<span class="sep"></span>${esc(x.country)}: ${x.count.toLocaleString()}`).join('');
+    }else{
+      const dt=d.updatedAt?new Date(d.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—';
+      sl.innerHTML=`<b>${d.count.toLocaleString()}</b> items<span class="sep"></span>updated ${dt}`;
     }
-  } catch(e) {
-    document.getElementById('statusPill').textContent = 'Could not reach server';
-  }
+  }catch(e){ sl.innerHTML='<span>Could not reach server</span>'; }
+}
+
+function renderExamples(){
+  const el=document.getElementById('examples');
+  el.innerHTML='<span>Try:</span>'+EXAMPLES.map(e=>`<button class="ex">${esc(e)}</button>`).join('');
+  el.querySelectorAll('.ex').forEach(b=>b.addEventListener('click',()=>{
+    const i=document.getElementById('searchInput'); i.value=b.textContent; i.focus(); doSearch(b.textContent);
+  }));
 }
 
 async function doSearch(query){
-  const area = document.getElementById('resultsArea');
-  if (!query){
-    area.innerHTML = `<div style="color:var(--sub); font-size:13px; text-align:center; padding:30px 0;">${itemCount.toLocaleString()} items loaded — start typing to search.</div>`;
-    return;
-  }
-  let results = [];
-  try {
-    const country = currentCountry();
-    const url = '/api/search?q=' + encodeURIComponent(query) + (country ? '&country=' + encodeURIComponent(country) : '');
-    const res = await fetch(url);
-    const data = await res.json();
-    results = data.results || [];
-  } catch(e) {
-    area.innerHTML = `<div class="empty"><b>Couldn't reach the server</b><br>Check your connection and try again.</div>`;
-    return;
-  }
-  if (!results.length){
-    area.innerHTML = `<div class="empty"><b>No close match for "${esc(query)}"</b><br>Try fewer or different keywords (material, size, spec) instead of the full description.<br>If still nothing, it's likely genuinely new — go ahead and request an item ID.</div>`;
-    return;
-  }
-  area.innerHTML = results.map(r => {
-    const tc = tagColors(r._tag);
-    const safeId = esc(r.id).replace(/'/g,"\\'");
-    const safeName = esc(r.name).replace(/'/g,"\\'");
+  const area=document.getElementById('resultsArea');
+  const ex=document.getElementById('examples');
+  if(!query){ area.innerHTML=`<div class="hint">${itemCount.toLocaleString()} items ready — start typing to search.</div>`; ex.style.display=''; return; }
+  ex.style.display='none';
+  let results=[];
+  try{
+    const c=curCountry();
+    const res=await fetch('/api/search?q='+encodeURIComponent(query)+(c?'&country='+encodeURIComponent(c):''));
+    results=(await res.json()).results||[];
+  }catch(e){ area.innerHTML=`<div class="empty"><b>Couldn't reach the server</b><br>Check your connection and try again.</div>`; return; }
+  if(!results.length){ area.innerHTML=`<div class="empty"><b>No close match for "${esc(query)}"</b><br>Try fewer or different keywords — a material, size, or spec instead of the full description.<br>If nothing comes up, it's likely new — go ahead and request an item ID.</div>`; return; }
+  area.innerHTML=results.map(r=>{
+    const tc=tagColors(r._tag);
+    const sid=esc(r.id).replace(/'/g,"\\'"), sname=esc(r.name).replace(/'/g,"\\'");
+    const notZoho=r.sheet&&r.sheet.toLowerCase().indexOf('not in zoho')>=0;
+    const inZoho=r.sheet&&r.sheet.toLowerCase().indexOf('in zoho')>=0&&!notZoho;
     return `<div class="resultRow">
-      <div style="display:flex; flex-direction:column; gap:4px; flex-shrink:0;">
-        <button class="idBtn" onclick="copyId('${safeId}', this)" title="Copy item ID only">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          ${esc(r.id)}
+      <div class="idStack">
+        <button class="idBtn" onclick="copyId('${sid}',this)" title="Copy item ID">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>${esc(r.id)}
         </button>
-        <button class="idBtn" onclick="copyZohoFormat('${safeId}', '${safeName}', this)" title="Copy as ID_Name (Zoho Books style)" style="font-size:11px; opacity:0.85; white-space:normal; word-break:break-word; max-width:160px; text-align:left;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          ${esc(r.id + '_' + r.name)}
-        </button>
+        <button class="idBtn alt" onclick="copyZoho('${sid}','${sname}',this)" title="Copy as ID_Name">${esc(r.id+'_'+r.name)}</button>
       </div>
       <div class="resultBody">
         <div class="resultName">${esc(r.name)}</div>
-        ${r.description ? `<div class="resultDesc">${esc(r.description)}</div>` : ''}
+        ${r.description?`<div class="resultDesc">${esc(r.description)}</div>`:''}
         <div class="chips">
-          ${r.category ? `<span class="chip">${esc(r.category)}</span>` : ''}
-          ${r.uom ? `<span class="chip">${esc(r.uom)}</span>` : ''}
-          ${r.costCenter ? `<span class="chip">${esc(r.costCenter)}</span>` : ''}
-          ${r.sheet ? `<span class="chip">${esc(r.sheet)}</span>` : ''}
+          ${notZoho?`<span class="badge zohoNo">⚠ Not in Zoho</span>`:(inZoho?`<span class="badge zohoYes">✓ In Zoho</span>`:'')}
+          ${r.instalimbOne==='Yes'?`<span class="badge oneYes">★ Instalimb ONE</span>`:(r.instalimbOne==='No'?`<span class="badge oneNo">Not in Instalimb ONE</span>`:'')}
+          ${r.category?`<span class="chip">${esc(r.category)}</span>`:''}
+          ${r.uom?`<span class="chip">${esc(r.uom)}</span>`:''}
+          ${r.costCenter?`<span class="chip">${esc(r.costCenter)}</span>`:''}
         </div>
       </div>
       <span class="tag" style="background:${tc.bg}; color:${tc.fg};">${esc(r._tag)}</span>
@@ -170,18 +188,20 @@ async function doSearch(query){
   }).join('');
 }
 
-document.getElementById('searchInput').addEventListener('input', (e) => {
-  clearTimeout(window.__debounce);
-  const v = e.target.value.trim();
-  window.__debounce = setTimeout(() => doSearch(v), 200);
+document.getElementById('searchInput').addEventListener('input',e=>{
+  clearTimeout(window.__d); const v=e.target.value.trim();
+  window.__d=setTimeout(()=>doSearch(v),180);
 });
-document.getElementById('countrySelect').addEventListener('change', () => {
-  refreshStatus();
-  doSearch(document.getElementById('searchInput').value.trim());
+document.getElementById('countrySel').querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#countrySel button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); country=b.dataset.c;
+    refreshStatus(); doSearch(document.getElementById('searchInput').value.trim());
+  });
 });
 
-refreshStatus();
-doSearch('');
+renderExamples();
+(async()=>{ await refreshStatus(); doSearch(document.getElementById('searchInput').value.trim()); })();
 </script>
 </body>
 </html>
