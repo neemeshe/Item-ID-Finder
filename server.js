@@ -164,6 +164,7 @@ app.post('/api/admin/save', (req, res) => {
       uom: String(it.uom || '').trim(),
       costCenter: String(it.costCenter || '').trim(),
       sheet: String(it.sheet || '').trim(),
+      instalimbOne: String(it.instalimbOne || '').trim(),
       country,
     }))
     .filter(it => it.id);
